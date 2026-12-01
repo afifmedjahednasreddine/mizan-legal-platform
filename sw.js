@@ -1,13 +1,22 @@
-/* Avocat DZ — عامل خدمة بسيط: تخزين مؤقت للأصول الثابتة (Cache-first) */
-const CACHE = 'avocat-dz-v4';
+/* MAHAMAT — عامل خدمة: تخزين مؤقت للأصول الثابتة (stale-while-revalidate) */
+const CACHE = 'mahamat-v5';
 const ASSETS = [
   './',
   './index.html',
   './privacy.html',
+  './terms.html',
+  './disclaimer.html',
+  './complaints.html',
   './register.html',
+  './login.html',
+  './profile.html',
+  './admin.html',
   './css/styles.css',
+  './js/config.js',
   './js/data.js',
   './js/app.js',
+  './js/vendor/supabase.js',
+  './js/vendor/591.supabase.js',
   './manifest.webmanifest',
   './assets/icon.svg',
 ];
@@ -26,7 +35,8 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET' || !event.request.url.startsWith(self.location.origin)) return;
-  // Stale-while-revalidate: عرض النسخة المخزنة فوراً مع تحديثها في الخلفية
+  // لا تخزين مؤقت لطلبات Supabase (بيانات حساسة)
+  if (event.request.url.includes('supabase')) return;
   event.respondWith(
     caches.match(event.request).then(cached => {
       const network = fetch(event.request).then(response => {

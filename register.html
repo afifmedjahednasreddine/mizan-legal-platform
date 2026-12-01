@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ملف محامٍ تجريبي | Avocat DZ</title>
-  <meta name="description" content="أنشئ ملفاً تجريبياً لمحامٍ في نموذج Avocat DZ. البيانات تحفظ محلياً ولا ترسل كطلب تسجيل رسمي." />
+  <title>التسجيل كمحامٍ | المحامات MAHAMAT</title>
+  <meta name="description" content="سجّل كمحامٍ في منصة المحامات MAHAMAT: حساب ثم ملف مهني يُراجع إدارياً قبل النشر." />
   <meta name="theme-color" content="#0e1a2b" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
@@ -17,12 +17,8 @@
   <header class="site-header">
     <div class="container">
       <a href="index.html" class="brand">
-        <span class="brand-mark" dir="ltr" aria-hidden="true">AD</span>
-        <span>
-          <span class="brand-name" dir="ltr">Avocat DZ</span>
-          <span class="brand-tag">منصة المحاماة الجزائرية</span>
-        </span>
-        <span class="mvp-badge">نسخة تجريبية MVP</span>
+        <span class="brand-mark" dir="ltr" aria-hidden="true">MH</span>
+        <span class="brand-name">المحامات <span dir="ltr">| MAHAMAT</span></span>
       </a>
       <a href="index.html" class="btn btn-outline">→ العودة إلى المنصة</a>
     </div>
@@ -30,43 +26,67 @@
 
   <main id="main" class="section">
     <div class="container" style="max-width:760px">
-      <span class="kicker">نموذج أولي</span>
-      <h1 class="section-title">إنشاء ملف محامٍ تجريبي</h1>
-      <p class="section-sub">جرّب تعبئة ملف مهني توضيحي. لا يُنشر الملف ولا يستقبل طلبات فعلية في هذه النسخة.</p>
+      <span class="kicker">مراجعة إدارية قبل النشر</span>
+      <h1 class="section-title">التسجيل كمحامٍ</h1>
+      <p class="section-sub">أنشئ حسابك ثم املأ ملفك المهني. لا يظهر ملفك في الدليل إلا بعد مراجعة الإدارة، وظهوره لا يشكل تزكية.</p>
 
-      <div class="form-note" style="margin-top:1.4rem" role="note">
-        نموذج تجريبي: يُحفظ الملف في هذا المتصفح فقط، ولا يُرسل إلى خادم أو يُعدّ طلب تسجيل رسمي. لا تُدخل بيانات مهنية حقيقية أو حساسة.
+      <div id="config-warning" class="form-status error" hidden role="alert">
+        المنصة غير مهيأة بعد (config.js). راجع README.md لضبط SUPABASE_URL وANON_KEY.
       </div>
 
-      <form id="lawyer-register-form" class="vs-card solution" style="margin-top:1.4rem" novalidate>
+      <div class="auth-steps" aria-hidden="true">
+        <span class="step-pill active" id="pill-1">1 · إنشاء الحساب</span>
+        <span class="step-pill" id="pill-2">2 · الملف المهني</span>
+      </div>
+
+      <!-- الخطوة 1: إنشاء الحساب -->
+      <form id="signup-form" class="vs-card solution" novalidate>
         <div style="display:grid;gap:1rem">
           <div class="field">
-            <label for="reg-name">الاسم واللقب *</label>
-            <input id="reg-name" type="text" required autocomplete="name" placeholder="الأستاذ / الأستاذة …" />
-          </div>
-          <div style="display:grid;gap:1rem;grid-template-columns:1fr 1fr" class="reg-two">
-            <div class="field">
-              <label for="reg-email">البريد الإلكتروني *</label>
-              <input id="reg-email" type="email" required autocomplete="email" placeholder="name@example.dz" dir="ltr" style="text-align:end" />
-            </div>
-            <div class="field">
-              <label for="reg-phone">رقم الهاتف *</label>
-              <input id="reg-phone" type="tel" required autocomplete="tel" placeholder="05 / 06 / 07 …" dir="ltr" style="text-align:end" />
-            </div>
-          </div>
-          <div style="display:grid;gap:1rem;grid-template-columns:1fr 1fr" class="reg-two">
-            <div class="field">
-              <label for="reg-wilaya">الولاية *</label>
-              <select id="reg-wilaya" required></select>
-            </div>
-            <div class="field">
-              <label for="reg-bar">رقم الاعتماد المهني *</label>
-              <input id="reg-bar" type="text" required placeholder="رقم بطاقة المحامي" />
-            </div>
+            <label for="su-email">البريد الإلكتروني *</label>
+            <input id="su-email" type="email" required autocomplete="email" dir="ltr" style="text-align:end" maxlength="254" />
           </div>
           <div class="field">
-            <label for="reg-specialty">التخصص الرئيسي *</label>
-            <select id="reg-specialty" required>
+            <label for="su-password">كلمة المرور * (10 أحرف على الأقل)</label>
+            <input id="su-password" type="password" required minlength="10" autocomplete="new-password" />
+          </div>
+          <div class="field">
+            <label for="su-password2">تأكيد كلمة المرور *</label>
+            <input id="su-password2" type="password" required minlength="10" autocomplete="new-password" />
+          </div>
+          <input type="text" class="hp-field" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <p id="signup-status" class="form-status" hidden role="status" aria-live="polite"></p>
+          <button type="submit" class="btn btn-gold" style="width:100%">إنشاء الحساب</button>
+          <p style="font-size:.78rem;color:var(--muted)">لديك حساب؟ <a href="login.html" style="color:var(--gold-deep);font-weight:700">سجّل الدخول</a></p>
+        </div>
+      </form>
+
+      <!-- الخطوة 2: الملف المهني -->
+      <form id="profile-form" class="vs-card" style="margin-top:1.4rem" hidden novalidate>
+        <div style="display:grid;gap:1rem">
+          <div class="field">
+            <label for="pf-name">الاسم واللقب *</label>
+            <input id="pf-name" type="text" required autocomplete="name" maxlength="120" placeholder="الأستاذ / الأستاذة …" />
+          </div>
+          <div class="field">
+            <label for="pf-phone">الهاتف *</label>
+            <input id="pf-phone" type="tel" required autocomplete="tel" maxlength="20" dir="ltr" style="text-align:end" />
+          </div>
+          <div class="field">
+            <label for="pf-wilaya">الولاية *</label>
+            <select id="pf-wilaya" required></select>
+          </div>
+          <div class="field">
+            <label for="pf-bar-org">منظمة المحامين *</label>
+            <input id="pf-bar-org" type="text" required maxlength="120" placeholder="مثال: منظمة المحامين لمجلس قضاء تيارت" />
+          </div>
+          <div class="field">
+            <label for="pf-bar-card">رقم البطاقة المهنية *</label>
+            <input id="pf-bar-card" type="text" required maxlength="60" />
+          </div>
+          <div class="field">
+            <label for="pf-specialty">التخصص الرئيسي *</label>
+            <select id="pf-specialty" required>
               <option value="">اختر تخصصك</option>
               <option>القانون المدني والعقود</option>
               <option>القانون التجاري والشركات</option>
@@ -80,109 +100,134 @@
             </select>
           </div>
           <div class="field">
-            <label for="reg-experience">سنوات الخبرة *</label>
-            <input id="reg-experience" type="number" min="0" max="60" required placeholder="مثال: 8" />
+            <label for="pf-experience">سنوات الخبرة *</label>
+            <input id="pf-experience" type="number" min="0" max="60" required placeholder="مثال: 8" />
           </div>
           <div class="field">
-            <label for="reg-bio">نبذة مهنية قصيرة</label>
-            <textarea id="reg-bio" rows="3" placeholder="خبراتك، القضايا النموذجية، اللغات…"></textarea>
+            <label for="pf-bio">نبذة مهنية قصيرة (500 حرف كحد أقصى)</label>
+            <textarea id="pf-bio" rows="3" maxlength="500" placeholder="خبراتك، القضايا النموذجية، اللغات…"></textarea>
           </div>
           <label style="display:flex;gap:.6rem;align-items:flex-start;font-size:.8rem;color:var(--ink-soft)">
-            <input type="checkbox" required style="margin-top:.25rem" />
-            <span>أقر بأن البيانات المدخلة لأغراض التجربة فقط، وأعلم أنها لا تُرسل ولا تؤدي إلى اعتماد الملف أو نشره.</span>
+            <input type="checkbox" id="pf-consent" required style="margin-top:.25rem" />
+            <span>أوافق على <a href="privacy.html" style="color:var(--gold-deep);font-weight:700">سياسة الخصوصية</a>، وأقرّ بصحة البيانات المدخلة، وأعلم أن ظهور ملفي في الدليل لا يشكل تزكية من المنصة.</span>
           </label>
-          <p id="register-status" class="form-status" hidden role="status" aria-live="polite"></p>
-          <button type="submit" class="btn btn-gold" style="width:100%">حفظ الملف التجريبي محلياً</button>
+          <p id="profile-status" class="form-status" hidden role="status" aria-live="polite"></p>
+          <button type="submit" class="btn btn-gold" style="width:100%">إرسال الملف للمراجعة</button>
         </div>
       </form>
-
-      <!-- الملفات المحفوظة محلياً -->
-      <section id="my-requests" class="dash-table-wrap" style="margin-top:1.6rem" hidden>
-        <header>
-          <h3 style="font-size:.92rem">الملفات التجريبية المحفوظة في هذا المتصفح</h3>
-        </header>
-        <div class="dash-table-scroll">
-          <table class="dash-table">
-            <thead><tr><th>الاسم</th><th>الولاية</th><th>التخصص</th><th>الحالة</th></tr></thead>
-            <tbody id="my-requests-tbody"></tbody>
-          </table>
-        </div>
-      </section>
     </div>
   </main>
 
   <footer class="site-footer">
-    <div class="container copyright"><span dir="ltr">Avocat DZ</span> © 2026 — نسخة تجريبية MVP</div>
+    <div class="container copyright">المحامات <span dir="ltr">| MAHAMAT</span> © 2026 — نسخة تجريبية</div>
   </footer>
 
+  <script src="js/config.js"></script>
+  <script src="js/vendor/591.supabase.js"></script>
+  <script src="js/vendor/supabase.js"></script>
   <script src="js/data.js"></script>
   <script>
-    // صفحة التسجيل كمحامٍ: تعبئة الولايات + حفظ الطلب محلياً
-    const { ALGERIA_WILAYAS } = window.AVOCAT_DATA;
-    const KEY = 'avocat-lawyer-registrations';
-    const get = () => {
-      try {
-        const saved = JSON.parse(localStorage.getItem(KEY));
-        return Array.isArray(saved) ? saved.filter(item => item && typeof item === 'object') : [];
-      } catch {
-        return [];
-      }
-    };
-    const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, char => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
-    })[char]);
-
-    document.getElementById('reg-wilaya').innerHTML =
-      '<option value="">اختر الولاية</option>' +
+  (() => {
+    'use strict';
+    const $ = id => document.getElementById(id);
+    const { ALGERIA_WILAYAS } = window.MAHAMAT_DATA;
+    $('pf-wilaya').innerHTML = '<option value="">اختر الولاية</option>' +
       ALGERIA_WILAYAS.map(w => `<option>${w}</option>`).join('');
 
-    function renderMyRequests() {
-      const list = get();
-      const section = document.getElementById('my-requests');
-      section.hidden = list.length === 0;
-      document.getElementById('my-requests-tbody').innerHTML = list.map(r => `
-        <tr>
-          <td><strong>${escapeHTML(r.name)}</strong></td>
-          <td>${escapeHTML(r.wilaya)}</td>
-          <td>${escapeHTML(r.specialty)}</td>
-          <td><span class="status-select" data-status="محفوظ محلياً" style="display:inline-block">محفوظ محلياً</span></td>
-        </tr>`).join('');
+    const sb = window.MAHAMAT_CONFIGURED && window.supabase
+      ? window.supabase.createClient(window.MAHAMAT_CONFIG.SUPABASE_URL, window.MAHAMAT_CONFIG.SUPABASE_ANON_KEY)
+      : null;
+
+    if (!sb) {
+      $('config-warning').hidden = false;
+      $('signup-form').querySelectorAll('input, button, select, textarea').forEach(el => el.disabled = true);
+      return;
     }
 
-    document.getElementById('lawyer-register-form').addEventListener('submit', e => {
+    const show = (el, msg, isError) => {
+      el.hidden = false;
+      el.textContent = msg;
+      el.classList.toggle('error', Boolean(isError));
+    };
+
+    // إن كان المستخدم مسجلاً الدخول ولديه ملف → توجيهه لصفحة الملف
+    sb.auth.getSession().then(({ data }) => {
+      if (!data.session) return;
+      sb.from('lawyer_profiles').select('id').eq('user_id', data.session.user.id).maybeSingle()
+        .then(({ data: profile }) => { if (profile) location.href = 'profile.html'; });
+    });
+
+    function toStep2() {
+      $('signup-form').hidden = true;
+      $('profile-form').hidden = false;
+      $('pill-1').classList.remove('active');
+      $('pill-2').classList.add('active');
+      $('pf-name').focus();
+    }
+
+    // إن أنشأ الحساب ولم تُفعّل الجلسة (تأكيد البريد مفعّل) نبلغه؛
+    // إن كان لديه جلسة نشطة ننتقل مباشرة للخطوة 2.
+    $('signup-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const form = e.target;
+      if (form.querySelector('.hp-field').value) { form.reset(); return; }
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      if ($('su-password').value !== $('su-password2').value) {
+        show($('signup-status'), 'كلمتا المرور غير متطابقتين.', true);
+        return;
+      }
+      const btn = form.querySelector('button[type=submit]');
+      btn.disabled = true;
+      const { data, error } = await sb.auth.signUp({
+        email: $('su-email').value.trim(),
+        password: $('su-password').value,
+      });
+      btn.disabled = false;
+      if (error) {
+        // رسالة عامة لا تكشف وجود بريد مسجل
+        show($('signup-status'), 'تعذّر إنشاء الحساب. تحقق من البيانات أو حاول لاحقاً.', true);
+        return;
+      }
+      if (data.session) {
+        toStep2();
+      } else {
+        show($('signup-status'), 'أُرسل رابط تأكيد إلى بريدك. بعد التأكيد سجّل الدخول لإكمال ملفك المهني.');
+      }
+    });
+
+    $('profile-form').addEventListener('submit', async e => {
       e.preventDefault();
       const form = e.target;
       if (!form.checkValidity()) { form.reportValidity(); return; }
-      const list = get();
-      list.unshift({
-        name: document.getElementById('reg-name').value.trim(),
-        email: document.getElementById('reg-email').value.trim(),
-        phone: document.getElementById('reg-phone').value.trim(),
-        wilaya: document.getElementById('reg-wilaya').value,
-        bar: document.getElementById('reg-bar').value.trim(),
-        specialty: document.getElementById('reg-specialty').value,
-        experience: document.getElementById('reg-experience').value,
-        bio: document.getElementById('reg-bio').value.trim(),
-        at: new Date().toISOString(),
-      });
-      const status = document.getElementById('register-status');
-      try {
-        localStorage.setItem(KEY, JSON.stringify(list));
-      } catch {
-        status.classList.add('error');
-        status.hidden = false;
-        status.textContent = 'تعذّر حفظ الملف في هذا المتصفح. تحقّق من مساحة التخزين المتاحة.';
+      const { data: sessionData } = await sb.auth.getSession();
+      if (!sessionData.session) {
+        show($('profile-status'), 'انتهت الجلسة. سجّل الدخول من جديد.', true);
         return;
       }
-      status.classList.remove('error');
-      status.hidden = false;
-      status.textContent = 'حُفظ الملف التجريبي في هذا المتصفح فقط؛ لم يُرسل طلب تسجيل أو تحقق.';
-      form.reset();
-      renderMyRequests();
-      setTimeout(() => { status.hidden = true; }, 5000);
+      const btn = form.querySelector('button[type=submit]');
+      btn.disabled = true;
+      const { error } = await sb.from('lawyer_profiles').insert({
+        user_id: sessionData.session.user.id,
+        full_name: $('pf-name').value.trim(),
+        phone: $('pf-phone').value.trim(),
+        wilaya: $('pf-wilaya').value,
+        bar_organization: $('pf-bar-org').value.trim(),
+        bar_card_number: $('pf-bar-card').value.trim(),
+        specialty: $('pf-specialty').value,
+        years_experience: Number($('pf-experience').value),
+        bio: $('pf-bio').value.trim() || null,
+        status: 'pending',
+        consent_at: new Date().toISOString(),
+      });
+      btn.disabled = false;
+      if (error) {
+        show($('profile-status'), 'تعذّر حفظ الملف. إن كان لديك ملف سابق فعدّله من صفحة ملفك.', true);
+        return;
+      }
+      show($('profile-status'), 'أُرسل ملفك للمراجعة الإدارية. ستتابع حالته من صفحة ملفك.');
+      setTimeout(() => { location.href = 'profile.html'; }, 1600);
     });
-
-    renderMyRequests();
+  })();
   </script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Avocat DZ — نظام التصميم
+   MAHAMAT — نظام التصميم
    الهوية: كحلي داكن + ذهبي + بيج | Mobile-first | وضع ليلي | RTL
    ========================================================================== */
 
@@ -440,4 +440,41 @@ p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
+}
+
+/* ---------- شريط وضع التجربة ---------- */
+.pilot-banner {
+  position: sticky; top: 0; z-index: 60;
+  background: var(--gold); color: var(--navy);
+  text-align: center; font-size: .78rem; font-weight: 700;
+  padding: .45rem 1rem;
+}
+
+/* ---------- إضافات مواءمة MAHAMAT ---------- */
+.hp-field { position: absolute; inset-inline-start: -9999px; width: 1px; height: 1px; opacity: 0; }
+.lawyer-bio { font-size: .8rem; color: var(--ink-soft); padding: .8rem 1.2rem 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.demo-badge.reviewed { color: var(--success); background: rgba(34, 107, 79, .12); border-color: rgba(34, 107, 79, .35); cursor: default; }
+.pricing-single { max-width: 420px; margin-inline: auto; }
+.team-card.wanted { border-style: dashed; }
+.team-avatar.wanted { background: var(--beige-soft); color: var(--muted); border: 1px dashed var(--line); }
+
+/* ---------- صفحات الحساب (تسجيل/دخول/ملف/إدارة) ---------- */
+.auth-steps { display: flex; gap: .5rem; margin: 1.2rem 0; }
+.auth-steps .step-pill { flex: 1; text-align: center; font-size: .74rem; font-weight: 700; padding: .45rem .6rem; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
+.auth-steps .step-pill.active { background: var(--navy); color: var(--gold-light); border-color: var(--navy); }
+.status-badge { display: inline-block; padding: .3rem .9rem; border-radius: 99px; font-size: .8rem; font-weight: 800; border: 1px solid var(--line); }
+.status-badge[data-status="pending"] { color: var(--gold-deep); border-color: var(--gold); background: rgba(199, 165, 92, .1); }
+.status-badge[data-status="approved"] { color: var(--success); border-color: var(--success); background: rgba(34, 107, 79, .1); }
+.status-badge[data-status="rejected"] { color: var(--danger); border-color: var(--danger); background: rgba(164, 62, 50, .08); }
+.admin-row { display: grid; gap: .4rem; padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--paper); }
+.admin-row .actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+.danger-zone { border: 1px solid var(--danger); border-radius: var(--radius-lg); padding: 1.2rem; margin-top: 1.6rem; }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-danger:hover { filter: brightness(1.1); }
+
+/* شاشات صغيرة جداً: اختصار اسم العلامة لتفادي التجاوز الأفقي */
+@media (max-width: 480px) {
+  .brand-name { font-size: 1.05rem; }
+  .brand-name span[dir="ltr"] { display: none; }
+  .brand-mark { width: 36px; height: 36px; font-size: .8rem; }
 }

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ملفي المهني | المحامات MAHAMAT</title>
+  <meta name="theme-color" content="#0e1a2b" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" dir="ltr" aria-hidden="true">MH</span>
+        <span class="brand-name">المحامات <span dir="ltr">| MAHAMAT</span></span>
+      </a>
+      <div style="display:flex;gap:.5rem">
+        <a href="index.html" class="btn btn-outline">→ المنصة</a>
+        <button id="logout-btn" class="btn btn-outline" type="button">خروج</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="section">
+    <div class="container" style="max-width:760px">
+      <span class="kicker">فضاء المحامي</span>
+      <h1 class="section-title">ملفي المهني</h1>
+
+      <p id="profile-loading" class="section-sub">جارٍ التحميل…</p>
+
+      <div id="profile-summary" class="vs-card" style="margin-top:1.4rem" hidden>
+        <p style="display:flex;align-items:center;gap:.8rem;flex-wrap:wrap">
+          <strong>حالة الملف:</strong>
+          <span id="status-badge" class="status-badge" data-status="pending">قيد المراجعة</span>
+        </p>
+        <p id="review-note" style="margin-top:.8rem;font-size:.86rem;color:var(--danger)" hidden></p>
+        <p style="margin-top:.8rem;font-size:.78rem;color:var(--muted)">
+          يمكنك تعديل ملفك ما دام قيد المراجعة. بعد القبول تُجمّد البيانات حتى مراجعة جديدة.
+        </p>
+      </div>
+
+      <form id="edit-form" class="vs-card solution" style="margin-top:1.4rem" hidden novalidate>
+        <div style="display:grid;gap:1rem">
+          <div class="field"><label for="ed-name">الاسم واللقب *</label><input id="ed-name" type="text" required maxlength="120" /></div>
+          <div class="field"><label for="ed-phone">الهاتف *</label><input id="ed-phone" type="tel" required maxlength="20" dir="ltr" style="text-align:end" /></div>
+          <div class="field"><label for="ed-wilaya">الولاية *</label><select id="ed-wilaya" required></select></div>
+          <div class="field"><label for="ed-bar-org">منظمة المحامين *</label><input id="ed-bar-org" type="text" required maxlength="120" /></div>
+          <div class="field"><label for="ed-bar-card">رقم البطاقة المهنية *</label><input id="ed-bar-card" type="text" required maxlength="60" /></div>
+          <div class="field"><label for="ed-specialty">التخصص الرئيسي *</label>
+            <select id="ed-specialty" required>
+              <option>القانون المدني والعقود</option><option>القانون التجاري والشركات</option>
+              <option>قانون الأسرة والتركات</option><option>القانون الجزائي والجنايات</option>
+              <option>القانون العقاري والمسح</option><option>القانون الإداري والصفقات العمومية</option>
+              <option>قانون العمل والضمان الاجتماعي</option><option>الملكية الفكرية والشركات الناشئة</option>
+              <option>التحكيم التجاري الدولي</option>
+            </select>
+          </div>
+          <div class="field"><label for="ed-experience">سنوات الخبرة *</label><input id="ed-experience" type="number" min="0" max="60" required /></div>
+          <div class="field"><label for="ed-bio">نبذة مهنية (500 حرف كحد أقصى)</label><textarea id="ed-bio" rows="3" maxlength="500"></textarea></div>
+          <p id="edit-status" class="form-status" hidden role="status" aria-live="polite"></p>
+          <button type="submit" class="btn btn-gold" style="width:100%">حفظ التعديلات</button>
+        </div>
+      </form>
+
+      <div class="danger-zone">
+        <h3 style="color:var(--danger);font-size:1rem">منطقة الخطر</h3>
+        <p style="font-size:.82rem;color:var(--ink-soft);margin:.5rem 0 1rem">
+          حذف حسابك يحذف ملفك المهني نهائياً ولا يمكن التراجع عنه.
+        </p>
+        <button id="delete-btn" class="btn btn-danger" type="button">حذف حسابي وبياناتي</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container copyright">المحامات <span dir="ltr">| MAHAMAT</span> © 2026 — نسخة تجريبية</div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/vendor/591.supabase.js"></script>
+  <script src="js/vendor/supabase.js"></script>
+  <script src="js/data.js"></script>
+  <script>
+  (() => {
+    'use strict';
+    const $ = id => document.getElementById(id);
+    const { ALGERIA_WILAYAS } = window.MAHAMAT_DATA;
+    $('ed-wilaya').innerHTML = ALGERIA_WILAYAS.map(w => `<option>${w}</option>`).join('');
+
+    const sb = window.MAHAMAT_CONFIGURED && window.supabase
+      ? window.supabase.createClient(window.MAHAMAT_CONFIG.SUPABASE_URL, window.MAHAMAT_CONFIG.SUPABASE_ANON_KEY)
+      : null;
+
+    const STATUS_LABELS = { pending: 'قيد المراجعة', approved: 'مقبول', rejected: 'مرفوض' };
+
+    async function boot() {
+      if (!sb) { $('profile-loading').textContent = 'المنصة غير مهيأة بعد (config.js).'; return; }
+      const { data } = await sb.auth.getSession();
+      if (!data.session) { location.href = 'login.html'; return; }
+      const userId = data.session.user.id;
+
+      const { data: profile, error } = await sb.from('lawyer_profiles')
+        .select('*').eq('user_id', userId).maybeSingle();
+
+      $('profile-loading').hidden = true;
+      if (error || !profile) {
+        $('profile-loading').hidden = false;
+        $('profile-loading').textContent = 'لا يوجد ملف مهني بعد — أكمل التسجيل.';
+        setTimeout(() => { location.href = 'register.html'; }, 1600);
+        return;
+      }
+
+      const badge = $('status-badge');
+      badge.dataset.status = profile.status;
+      badge.textContent = STATUS_LABELS[profile.status] || profile.status;
+      if (profile.status === 'rejected' && profile.review_note) {
+        $('review-note').hidden = false;
+        $('review-note').textContent = 'ملاحظة المراجعة: ' + profile.review_note;
+      }
+      $('profile-summary').hidden = false;
+
+      const editable = profile.status === 'pending';
+      $('ed-name').value = profile.full_name || '';
+      $('ed-phone').value = profile.phone || '';
+      $('ed-wilaya').value = profile.wilaya || '';
+      $('ed-bar-org').value = profile.bar_organization || '';
+      $('ed-bar-card').value = profile.bar_card_number || '';
+      $('ed-specialty').value = profile.specialty || '';
+      $('ed-experience').value = profile.years_experience ?? 0;
+      $('ed-bio').value = profile.bio || '';
+      $('edit-form').hidden = false;
+      $('edit-form').querySelectorAll('input, select, textarea, button').forEach(el => el.disabled = !editable);
+
+      $('edit-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        const form = e.target;
+        if (!form.checkValidity()) { form.reportValidity(); return; }
+        const st = $('edit-status');
+        const { error: upErr } = await sb.from('lawyer_profiles').update({
+          full_name: $('ed-name').value.trim(),
+          phone: $('ed-phone').value.trim(),
+          wilaya: $('ed-wilaya').value,
+          bar_organization: $('ed-bar-org').value.trim(),
+          bar_card_number: $('ed-bar-card').value.trim(),
+          specialty: $('ed-specialty').value,
+          years_experience: Number($('ed-experience').value),
+          bio: $('ed-bio').value.trim() || null,
+        }).eq('user_id', userId);
+        st.hidden = false;
+        st.classList.toggle('error', Boolean(upErr));
+        st.textContent = upErr ? 'تعذّر الحفظ — قد يكون الملف تجاوز مرحلة المراجعة.' : 'حُفظت التعديلات.';
+      });
+
+      $('delete-btn').addEventListener('click', async () => {
+        if (!confirm('هل أنت متأكد؟ سيُحذف ملفك المهني نهائياً.')) return;
+        const { error: delErr } = await sb.from('lawyer_profiles').delete().eq('user_id', userId);
+        if (delErr) { alert('تعذّر الحذف. تواصل مع الإدارة.'); return; }
+        await sb.auth.signOut();
+        location.href = 'index.html';
+      });
+    }
+
+    $('logout-btn').addEventListener('click', async () => {
+      if (sb) await sb.auth.signOut();
+      location.href = 'index.html';
+    });
+
+    boot();
+  })();
+  </script>
+</body>
+</html>

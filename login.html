@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فضاء المحامي — تسجيل الدخول | المحامات MAHAMAT</title>
+  <meta name="theme-color" content="#0e1a2b" />
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" dir="ltr" aria-hidden="true">MH</span>
+        <span class="brand-name">المحامات <span dir="ltr">| MAHAMAT</span></span>
+      </a>
+      <a href="index.html" class="btn btn-outline">→ العودة إلى المنصة</a>
+    </div>
+  </header>
+
+  <main id="main" class="section">
+    <div class="container" style="max-width:480px">
+      <span class="kicker">فضاء المحامي</span>
+      <h1 class="section-title">تسجيل الدخول</h1>
+
+      <div id="config-warning" class="form-status error" hidden role="alert" style="margin-top:1rem">
+        المنصة غير مهيأة بعد (config.js). راجع README.md.
+      </div>
+
+      <form id="login-form" class="vs-card solution" style="margin-top:1.4rem" novalidate>
+        <div style="display:grid;gap:1rem">
+          <div class="field">
+            <label for="lg-email">البريد الإلكتروني *</label>
+            <input id="lg-email" type="email" required autocomplete="email" dir="ltr" style="text-align:end" maxlength="254" />
+          </div>
+          <div class="field">
+            <label for="lg-password">كلمة المرور *</label>
+            <input id="lg-password" type="password" required autocomplete="current-password" />
+          </div>
+          <input type="text" class="hp-field" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <p id="login-status" class="form-status" hidden role="status" aria-live="polite"></p>
+          <button type="submit" class="btn btn-gold" style="width:100%">دخول</button>
+          <p style="font-size:.78rem;color:var(--muted)">ليس لديك حساب؟ <a href="register.html" style="color:var(--gold-deep);font-weight:700">سجّل كمحامٍ</a></p>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container copyright">المحامات <span dir="ltr">| MAHAMAT</span> © 2026 — نسخة تجريبية</div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/vendor/591.supabase.js"></script>
+  <script src="js/vendor/supabase.js"></script>
+  <script>
+  (() => {
+    'use strict';
+    const $ = id => document.getElementById(id);
+    const sb = window.MAHAMAT_CONFIGURED && window.supabase
+      ? window.supabase.createClient(window.MAHAMAT_CONFIG.SUPABASE_URL, window.MAHAMAT_CONFIG.SUPABASE_ANON_KEY)
+      : null;
+
+    if (!sb) {
+      $('config-warning').hidden = false;
+      $('login-form').querySelectorAll('input, button').forEach(el => el.disabled = true);
+      return;
+    }
+
+    sb.auth.getSession().then(({ data }) => { if (data.session) location.href = 'profile.html'; });
+
+    $('login-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const form = e.target;
+      if (form.querySelector('.hp-field').value) { form.reset(); return; }
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      const btn = form.querySelector('button[type=submit]');
+      btn.disabled = true;
+      const { error } = await sb.auth.signInWithPassword({
+        email: $('lg-email').value.trim(),
+        password: $('lg-password').value,
+      });
+      btn.disabled = false;
+      if (error) {
+        // رسالة عامة لا تكشف وجود البريد
+        const st = $('login-status');
+        st.hidden = false;
+        st.classList.add('error');
+        st.textContent = 'بيانات الدخول غير صحيحة أو الحساب غير مؤكد بعد.';
+        return;
+      }
+      location.href = 'profile.html';
+    });
+  })();
+  </script>
+</body>
+</html>

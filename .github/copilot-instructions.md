@@ -1,4 +1,4 @@
-# Avocat DZ — product and interface guidance
+# المحامات / MAHAMAT — product and interface guidance
 
 ## Product context
 - This is a static, Arabic-first demo for legal services in Algeria. Do not imply that demo data is live, that a lawyer has been verified by a bar association, or that a generated document is ready to sign.
