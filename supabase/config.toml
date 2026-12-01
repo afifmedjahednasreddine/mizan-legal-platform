@@ -1,0 +1,25 @@
+# Supabase project configuration — no secrets here.
+# The GitHub integration uses this directory as its working directory.
+# Set the real project ref locally (supabase link) or via the integration settings;
+# do NOT commit passwords, service-role keys, or access tokens in this file.
+
+project_id = "your-project-ref"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public"]
+extra_search_path = ["public", "extensions"]
+
+[db]
+port = 54322
+major_version = 15
+
+[auth]
+enabled = true
+# Auth settings below are local-CLI defaults only. The GitHub integration does
+# NOT apply Auth config; set Site URL / Redirect URLs / email confirmation
+# manually in the Supabase Dashboard (see README).
+site_url = "http://127.0.0.1:3000"
+additional_redirect_urls = ["https://127.0.0.1:3000"]
+email_confirm = true
