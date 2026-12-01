@@ -1,0 +1,6 @@
+# Local environment files (never commit secrets)
+.env*
+
+# Supabase CLI local state
+supabase/.temp
+supabase/.branches
