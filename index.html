@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Avocat DZ | منصة المحاماة الجزائرية — اعثر على محاميك الموثّق</title>
-  <meta name="description" content="Avocat DZ منصة جزائرية تربطك بمحامين موثّقين في 58 ولاية: بحث ذكي حسب الولاية والتخصص، نماذج قانونية جاهزة، وطلب استشارة في دقائق." />
+  <title>Avocat DZ | منصة قانونية جزائرية تجريبية</title>
+  <meta name="description" content="Avocat DZ نموذج تجريبي لاستكشاف دليل محامين ونماذج قانونية استرشادية وأدوات رقمية لمكاتب المحاماة في الجزائر." />
   <meta name="theme-color" content="#0e1a2b" />
   <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
 
   <!-- Open Graph / SEO -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Avocat DZ | منصة المحاماة الجزائرية" />
-  <meta property="og:description" content="اعثر على محامٍ موثّق في ولايتك، وولّد نماذجك القانونية، واطلب استشارتك — كل ذلك في منصة واحدة." />
+  <meta property="og:description" content="استكشف نموذجاً تجريبياً لدليل محامين ونماذج قانونية استرشادية وأدوات رقمية للمكاتب في الجزائر." />
   <meta property="og:locale" content="ar_DZ" />
   <meta property="og:locale:alternate" content="fr_DZ" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -40,17 +41,24 @@
         <span class="mvp-badge" data-i18n="mvp">نسخة تجريبية MVP</span>
       </a>
 
-      <nav class="main-nav" aria-label="التنقل الرئيسي">
+      <nav id="primary-navigation" class="main-nav" aria-label="التنقل الرئيسي">
         <a href="#problem" data-i18n="nav.problem">المشكلة والحل</a>
         <a href="#lawyers" data-i18n="nav.lawyers">دليل المحامين</a>
         <a href="#contracts" data-i18n="nav.contracts">النماذج القانونية</a>
         <a href="#pricing" data-i18n="nav.pricing">نموذج الأعمال</a>
         <a href="#dashboard" data-i18n="nav.dashboard">لوحة المكتب</a>
+        <button type="button" class="mobile-menu-cta btn btn-gold" data-open-modal="request-modal" data-i18n="header.cta">اطلب استشارة</button>
       </nav>
 
       <div class="header-actions">
+        <button id="nav-toggle" class="icon-btn mobile-nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="فتح القائمة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <span class="sr-only" data-i18n="nav.toggle">فتح القائمة</span>
+        </button>
         <button id="lang-toggle" class="icon-btn" type="button" aria-label="Changer la langue / تغيير اللغة" title="AR / FR">FR</button>
-        <button id="theme-toggle" class="icon-btn" type="button" aria-label="تبديل الوضع الليلي" aria-pressed="false" title="الوضع الليلي">🌙</button>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="تبديل الوضع الليلي" aria-pressed="false" title="الوضع الليلي">☾</button>
         <button class="btn btn-gold" type="button" data-open-modal="request-modal" data-i18n="header.cta">اطلب استشارة</button>
       </div>
     </div>
@@ -61,10 +69,10 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div>
-          <p class="hero-eyebrow" data-i18n="hero.eyebrow">منصة قانونية جزائرية · تغطية 58 ولاية</p>
-          <h1 id="hero-title" class="hero-title" data-i18n="hero.title">محاميك الموثّق،<br /><em>على بُعد نقرة واحدة</em></h1>
+          <p class="hero-eyebrow" data-i18n="hero.eyebrow">بيانات تجريبية · 58 ولاية</p>
+          <h1 id="hero-title" class="hero-title" data-i18n="hero.title">اعثر على محامٍ مناسب،<br /><em>وفق حاجتك وموقعك</em></h1>
           <p class="hero-desc" data-i18n="hero.desc">
-            Avocat DZ تربط المواطنين والشركات بمحامين موثّقين حسب الولاية والتخصص، مع نماذج قانونية جاهزة وأدوات رقمية لإدارة مكاتب المحاماة.
+            Avocat DZ نموذج تجريبي لدليل قابل للبحث حسب الولاية والتخصص، مع مسودات استرشادية وأدوات رقمية أولية لمكاتب المحاماة.
           </p>
           <div class="hero-actions">
             <a href="#lawyers" class="btn btn-gold" data-i18n="hero.cta1">ابحث عن محامٍ ←</a>
@@ -106,7 +114,7 @@
         <h2 id="problem-title" class="section-title" data-i18n="problem.title">من فوضى البحث… إلى وضوح الاختيار</h2>
         <div class="vs-grid">
           <article class="vs-card reveal">
-            <h3 data-i18n="problem.before">❌ قبل Avocat DZ</h3>
+            <h3 data-i18n="problem.before">قبل Avocat DZ</h3>
             <ul>
               <li data-i18n="problem.b1">ساعات من السؤال والاتصالات للعثور على محامٍ مختص.</li>
               <li data-i18n="problem.b2">لا وسيلة للتحقق من الاعتماد المهني أو التخصص الحقيقي.</li>
@@ -115,12 +123,12 @@
             </ul>
           </article>
           <article class="vs-card solution reveal">
-            <h3 data-i18n="problem.after">✅ مع Avocat DZ</h3>
+            <h3 data-i18n="problem.after">مع Avocat DZ</h3>
             <ul>
-              <li data-i18n="problem.a1">دليل محامين موثّقين قابل للبحث حسب الولاية والتخصص.</li>
-              <li data-i18n="problem.a2">شارة «محامٍ موثّق» بعد مراجعة الاعتماد المهني.</li>
-              <li data-i18n="problem.a3">مولّد نماذج قانونية بصيغ محفوظة وقابلة للطباعة PDF.</li>
-              <li data-i18n="problem.a4">لوحة رقمية لإدارة طلبات الاستشارة وملفات المكتب.</li>
+              <li data-i18n="problem.a1">دليل تجريبي قابل للبحث حسب الولاية والتخصص.</li>
+              <li data-i18n="problem.a2">توضيح أن الاعتماد المهني غير متحقق منه في هذه النسخة.</li>
+              <li data-i18n="problem.a3">مسودات استرشادية قابلة للمعاينة والطباعة PDF.</li>
+              <li data-i18n="problem.a4">لوحة محلية تجريبية لمتابعة طلبات الاستشارة.</li>
             </ul>
           </article>
         </div>
@@ -155,10 +163,10 @@
     <!-- ================= 4) أرقام متحركة ================= -->
     <section class="stats-band" aria-label="أرقام المنصة">
       <div class="container stats-grid">
-        <div><p class="stat-value"><span data-counter="58">0</span></p><p class="stat-label" data-i18n="stats.wilayas">ولاية مغطاة</p></div>
-        <div><p class="stat-value"><span data-counter="120">0</span>+</p><p class="stat-label" data-i18n="stats.lawyers">محامٍ قيد التوثيق</p></div>
-        <div><p class="stat-value"><span data-counter="3">0</span></p><p class="stat-label" data-i18n="stats.templates">نماذج قانونية جاهزة</p></div>
-        <div><p class="stat-value"><span data-counter="98">0</span>%</p><p class="stat-label" data-i18n="stats.satisfaction">رضا المستخدمين التجريبيين</p></div>
+        <div><p class="stat-value"><span data-counter="58">0</span></p><p class="stat-label" data-i18n="stats.wilayas">ولاية ضمن بيانات الدليل</p></div>
+        <div><p class="stat-value"><span data-counter="116">0</span></p><p class="stat-label" data-i18n="stats.lawyers">ملف محامٍ تجريبي</p></div>
+        <div><p class="stat-value"><span data-counter="3">0</span></p><p class="stat-label" data-i18n="stats.templates">مسودات استرشادية</p></div>
+        <div><p class="stat-value"><span data-counter="0">0</span></p><p class="stat-label" data-i18n="stats.satisfaction">عمليات تحقق نقابي</p></div>
       </div>
     </section>
 
@@ -167,11 +175,11 @@
       <div class="container">
         <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem">
           <div>
-            <span class="kicker" data-i18n="lawyers.kicker">الدليل الموثّق</span>
-            <h2 id="lawyers-title" class="section-title" data-i18n="lawyers.title">دليل المحامين المعتمدين</h2>
-            <p class="section-sub" data-i18n="lawyers.sub">كل ملف يحمل شارة «محامٍ موثّق» خضع لمراجعة الاعتماد المهني.</p>
+            <span class="kicker" data-i18n="lawyers.kicker">دليل تجريبي</span>
+            <h2 id="lawyers-title" class="section-title" data-i18n="lawyers.title">ملفات تجريبية للمحامين</h2>
+            <p class="section-sub" data-i18n="lawyers.sub">الملفات والدرجات والتقييمات والمسافات بيانات توضيحية فقط؛ لا يوجد تحقق نقابي أو حجز فعلي في هذه النسخة.</p>
           </div>
-          <a href="register.html" class="btn btn-dark" data-i18n="lawyers.join">⚖️ انضم كمحامٍ</a>
+          <a href="register.html" class="btn btn-dark" data-i18n="lawyers.join">انضم كمحامٍ</a>
         </div>
 
         <!-- شريط البحث والفلترة -->
@@ -204,7 +212,7 @@
             <select id="lawyer-sort">
               <option value="recommended" data-i18n="sort.rating">الأفضل تقييماً</option>
               <option value="experience" data-i18n="sort.experience">الأكثر خبرة</option>
-              <option value="distance" data-i18n="sort.distance">الأقرب جغرافياً</option>
+              <option value="distance" data-i18n="sort.distance">المسافة (بيانات تجريبية)</option>
             </select>
           </div>
         </form>
@@ -212,7 +220,7 @@
         <div class="directory-meta">
           <p id="results-counter" role="status" aria-live="polite"></p>
           <button id="favorites-filter" class="fav-toggle" type="button" aria-pressed="false">
-            ♥ <span data-i18n="filter.favorites">المحفوظون</span> (<span id="favorite-count">0</span>)
+            <span data-i18n="filter.favorites">المحفوظون</span> (<span id="favorite-count">0</span>)
           </button>
         </div>
 
@@ -256,13 +264,12 @@
             </div>
 
             <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem">
-              <button type="button" class="btn btn-gold" id="print-contract" style="flex:1" data-i18n="contract.print">🖨️ طباعة / حفظ PDF</button>
-              <button type="button" class="btn btn-outline" id="copy-contract" data-i18n="contract.copy">📋 نسخ النص</button>
+              <button type="button" class="btn btn-gold" id="print-contract" style="flex:1" data-i18n="contract.print">طباعة / حفظ PDF</button>
+              <button type="button" class="btn btn-outline" id="copy-contract" data-i18n="contract.copy">نسخ النص</button>
             </div>
 
             <div class="disclaimer" role="note">
-              <span aria-hidden="true">⚠️</span>
-              <span data-i18n="contract.disclaimer"><strong>إخلاء مسؤولية:</strong> هذه نماذج أولية لأغراض تعريفية ولا تغني عن استشارة محامٍ. راجع محامياً موثّقاً قبل التوقيع على أي وثيقة.</span>
+              <span data-i18n="contract.disclaimer"><strong>تنبيه مهني:</strong> هذه مسودات استرشادية غير مصادق عليها ولا تغني عن مراجعة محامٍ. يلزم التحقق من ملاءمة كل وثيقة للوقائع والقانون الساري قبل التوقيع.</span>
             </div>
           </div>
 
@@ -293,7 +300,7 @@
         <span class="kicker" data-i18n="pricing.kicker">نموذج الأعمال</span>
         <h2 id="pricing-title" class="section-title" data-i18n="pricing.title">اشتراكات المنصة للمحامين والمكاتب</h2>
         <p class="section-sub" data-i18n="pricing.sub">
-          اشتراك المنصة يمنح المحامي أدوات رقمية وحضوراً موثّقاً — وهو ليس أتعاب استشارة ولا يتضمن أي تسعير لخدمات المحاماة.
+          الأسعار والخطط المعروضة افتراضية لأغراض العرض، ولا تمثل عرضاً تجارياً أو أتعاباً لخدمات المحاماة.
         </p>
         <div class="pricing-grid">
           <article class="price-card reveal">
@@ -401,7 +408,7 @@
         <p class="section-sub" data-i18n="dash.sub">طلبات الاستشارة الواردة مع حالات قابلة للتغيير ورسوم بيانية لنشاط المكتب.</p>
 
         <div class="dash-cards">
-          <div class="dash-card"><p class="label" data-i18n="dash.c1">طلبات هذا الشهر</p><p class="value" id="dash-total">0</p><p class="hint" data-i18n="dash.c1h">تحديث لحظي</p></div>
+          <div class="dash-card"><p class="label" data-i18n="dash.c1">إجمالي الطلبات</p><p class="value" id="dash-total">0</p><p class="hint" data-i18n="dash.c1h">محفوظة في هذا المتصفح</p></div>
           <div class="dash-card"><p class="label" data-i18n="dash.c2">قيد المراجعة</p><p class="value" id="dash-pending" style="color:var(--gold-deep)">0</p><p class="hint" data-i18n="dash.c2h">بانتظار ردك</p></div>
           <div class="dash-card"><p class="label" data-i18n="dash.c3">مقبولة</p><p class="value" id="dash-accepted" style="color:var(--success)">0</p><p class="hint" data-i18n="dash.c3h">مواعيد قيد التنسيق</p></div>
           <div class="dash-card"><p class="label" data-i18n="dash.c4">مكتملة</p><p class="value" id="dash-done">0</p><p class="hint" data-i18n="dash.c4h">ملفات مغلقة</p></div>
@@ -409,15 +416,16 @@
 
         <div class="charts-grid">
           <div class="chart-box"><h3 data-i18n="dash.chart1">توزع الطلبات حسب الحالة</h3><canvas id="chart-status" role="img" aria-label="رسم دائري لحالات الطلبات"></canvas></div>
-          <div class="chart-box"><h3 data-i18n="dash.chart2">الطلبات الأسبوعية</h3><canvas id="chart-week" role="img" aria-label="رسم أعمدة للطلبات الأسبوعية"></canvas></div>
+          <div class="chart-box"><h3 data-i18n="dash.chart2">الطلبات حسب نوع الاستشارة</h3><canvas id="chart-week" role="img" aria-label="رسم أعمدة لأنواع الاستشارات"></canvas></div>
         </div>
 
         <div class="dash-table-wrap">
           <header>
             <h3 style="font-size:.95rem" data-i18n="dash.table">طلبات الاستشارة الواردة</h3>
-            <span class="form-note" style="padding:.35rem .8rem" data-i18n="dash.note">تُحفظ الحالات محلياً في هذا المتصفح</span>
+            <span class="form-note" style="padding:.35rem .8rem" data-i18n="dash.note">بيانات محلية · عينات توضيحية</span>
           </header>
           <div class="dash-table-scroll">
+            <p id="dash-status" class="form-status" hidden role="status" aria-live="polite"></p>
             <table class="dash-table">
               <thead>
                 <tr>
@@ -440,7 +448,7 @@
       <div class="container">
         <span class="kicker" data-i18n="articles.kicker">قسم ثانوي · المعرفة</span>
         <h2 id="articles-title" class="section-title" data-i18n="articles.title">المكتبة القانونية</h2>
-        <p class="section-sub" data-i18n="articles.sub">مقالات وأبحاث من أساتذة القانون والمحامين.</p>
+        <p class="section-sub" data-i18n="articles.sub">مواد توضيحية لعرض الواجهة، وليست منشورات منشورة أو مراجع قانونية.</p>
         <div class="filters-bar" style="grid-template-columns:1fr">
           <div>
             <label for="articles-search" data-i18n="articles.search">ابحث في المقالات</label>
@@ -457,7 +465,7 @@
     <div class="container cols">
       <div>
         <p style="color:#fff;font-weight:700;font-size:1rem" dir="ltr">Avocat DZ</p>
-        <p data-i18n="footer.about">منصة جزائرية تربط الموكلين بمحامين موثّقين، وتوفر أدوات رقمية لمكاتب المحاماة. نسخة تجريبية MVP لأغراض العرض.</p>
+        <p data-i18n="footer.about">نموذج تجريبي لاستكشاف دليل محامين ومسودات استرشادية وأدوات رقمية أولية للمكاتب. الملفات والمحتويات غير متحقق منها.</p>
       </div>
       <div>
         <h4 data-i18n="footer.links">روابط</h4>
@@ -483,12 +491,12 @@
       <header>
         <div>
           <h3 id="request-title" data-i18n="modal.title">طلب استشارة قانونية</h3>
-          <p style="font-size:.76rem;color:var(--muted)" id="modal-lawyer-context" data-i18n="modal.context">سيصل طلبك إلى لوحة المحامي المختار.</p>
+          <p style="font-size:.76rem;color:var(--muted)" id="modal-lawyer-context" data-i18n="modal.context">سيبقى طلب العرض في هذا المتصفح.</p>
         </div>
         <button class="close-x" type="button" data-close-modal aria-label="إغلاق النافذة">✕</button>
       </header>
       <form id="request-form" novalidate>
-        <p class="form-note" data-i18n="modal.note">نموذج تجريبي: يُحفظ الطلب في متصفحك ويظهر في لوحة المكتب أدناه. لا تُرسل البيانات لأي خادم.</p>
+        <p class="form-note" data-i18n="modal.note">نموذج تجريبي: يبقى الطلب في هذا المتصفح ولا يُرسل إلى محامٍ أو خادم. لا تُدخل وقائع سرية أو بيانات حساسة حقيقية.</p>
         <div class="field" style="margin-top:.9rem">
           <label for="req-name" data-i18n="modal.name">الاسم الكامل *</label>
           <input id="req-name" type="text" required autocomplete="name" />
@@ -506,20 +514,20 @@
           <textarea id="req-topic" rows="3" required data-i18n-ph="modal.topicPh" placeholder="اشرح وقائع القضية باختصار…"></textarea>
         </div>
         <p id="request-status" class="form-status" hidden role="status" aria-live="polite"></p>
-        <button type="submit" class="btn btn-gold" style="width:100%;margin-top:.6rem" data-i18n="modal.submit">إرسال الطلب</button>
+        <button type="submit" class="btn btn-gold" style="width:100%;margin-top:.6rem" data-i18n="modal.submit">حفظ الطلب</button>
       </form>
     </div>
   </div>
 
-  <!-- نافذة شرح شارة التوثيق -->
-  <div id="verified-modal" class="modal-backdrop" hidden>
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="verified-title">
+  <!-- نافذة توضيح ملفات العرض -->
+  <div id="sample-profile-modal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="sample-profile-title">
       <header>
-        <h3 id="verified-title" data-i18n="verified.title">ماذا تعني شارة «محامٍ موثّق»؟</h3>
+        <h3 id="sample-profile-title" data-i18n="profile-demo.title">ما المقصود ببيانات الملف التجريبي؟</h3>
         <button class="close-x" type="button" data-close-modal aria-label="إغلاق النافذة">✕</button>
       </header>
-      <p style="font-size:.88rem;color:var(--ink-soft)" data-i18n="verified.body">
-        تعني أن إدارة المنصة راجعت بطاقة المحامي ورقم اعتماده المهني لدى النقابة الجهوية، وطابقت بياناته مع ملفه. التوثيق إجراء تعريفي ولا يُغني عن التحقق الشخصي قبل التعاقد.
+      <p style="font-size:.88rem;color:var(--ink-soft)" data-i18n="profile-demo.body">
+        الملفات والدرجات والتقييمات والمسافات بيانات توضيحية. لا تتحقق هذه النسخة من القيد لدى النقابات ولا تؤكد هوية المحامي أو اعتماده. يرجى التحقق مباشرة لدى الجهات المختصة.
       </p>
     </div>
   </div>
