@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MAHAMAT | منصة المحامات — منطق التطبيق
+   Avocat DZ | منصة المحاماة — منطق التطبيق
    i18n (AR/FR) · وضع ليلي · دليل محامين (public_lawyers) · عقود · طلبات · لوحة
    ========================================================================== */
 'use strict';
@@ -65,17 +65,17 @@ const I18N = {
     'header.login': 'Espace avocat',
     'hero.eyebrow': 'Zone pilote : wilaya de Tiaret · 69 wilayas',
     'hero.title': 'Trouvez un avocat,<br /><em>selon votre besoin</em>',
-    'hero.desc': 'MAHAMAT présente un annuaire filtrable par wilaya et spécialité, des projets indicatifs de documents et des outils numériques pour les cabinets.',
+    'hero.desc': 'Avocat DZ présente un annuaire filtrable par wilaya et spécialité, des projets indicatifs de documents et des outils numériques pour les cabinets.',
     'hero.cta1': 'Trouver un avocat ←',
-    'hero.cta2': 'Pourquoi MAHAMAT ?',
+    'hero.cta2': 'Pourquoi Avocat DZ ?',
     'problem.kicker': 'Pourquoi cette plateforme ?',
     'problem.title': 'Du chaos de la recherche… à la clarté du choix',
-    'problem.before': 'Avant MAHAMAT',
+    'problem.before': 'Avant Avocat DZ',
     'problem.b1': 'Des heures d’appels pour trouver un avocat spécialisé.',
     'problem.b2': 'Aucun moyen simple de comparer par wilaya et spécialité.',
     'problem.b3': 'Des modèles juridiques non fiables qui circulent.',
     'problem.b4': 'Des cabinets qui gèrent dossiers et rendez-vous sur papier.',
-    'problem.after': 'Avec MAHAMAT',
+    'problem.after': 'Avec Avocat DZ',
     'problem.a1': 'Un annuaire filtrable par wilaya et spécialité.',
     'problem.a2': 'Des profils publiés uniquement après revue administrative.',
     'problem.a3': 'Des projets indicatifs à prévisualiser et imprimer en PDF.',

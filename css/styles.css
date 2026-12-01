@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MAHAMAT — نظام التصميم
+   Avocat DZ — نظام التصميم
    الهوية: كحلي داكن + ذهبي + بيج | Mobile-first | وضع ليلي | RTL
    ========================================================================== */
 
@@ -450,7 +450,7 @@ p { margin: 0; }
   padding: .45rem 1rem;
 }
 
-/* ---------- إضافات مواءمة MAHAMAT ---------- */
+/* ---------- إضافات مواءمة المنصة ---------- */
 .hp-field { position: absolute; inset-inline-start: -9999px; width: 1px; height: 1px; opacity: 0; }
 .lawyer-bio { font-size: .8rem; color: var(--ink-soft); padding: .8rem 1.2rem 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .demo-badge.reviewed { color: var(--success); background: rgba(34, 107, 79, .12); border-color: rgba(34, 107, 79, .35); cursor: default; }

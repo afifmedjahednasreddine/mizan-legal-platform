@@ -1,5 +1,5 @@
-/* MAHAMAT — عامل خدمة: تخزين مؤقت للأصول الثابتة (stale-while-revalidate) */
-const CACHE = 'mahamat-v5';
+/* Avocat DZ — عامل خدمة: تخزين مؤقت للأصول الثابتة (stale-while-revalidate) */
+const CACHE = 'avocat-dz-v6';
 const ASSETS = [
   './',
   './index.html',
