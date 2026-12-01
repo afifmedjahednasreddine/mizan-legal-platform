@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>التسجيل كمحامٍ | Avocat DZ</title>
-  <meta name="description" content="سجّل كمحامٍ في منصة Avocat DZ وانضم إلى الدليل الموثّق — نسخة تجريبية MVP." />
+  <title>ملف محامٍ تجريبي | Avocat DZ</title>
+  <meta name="description" content="أنشئ ملفاً تجريبياً لمحامٍ في نموذج Avocat DZ. البيانات تحفظ محلياً ولا ترسل كطلب تسجيل رسمي." />
   <meta name="theme-color" content="#0e1a2b" />
   <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -29,12 +30,12 @@
 
   <main id="main" class="section">
     <div class="container" style="max-width:760px">
-      <span class="kicker">انضم إلى الدليل الموثّق</span>
-      <h1 class="section-title">التسجيل كمحامٍ</h1>
-      <p class="section-sub">أنشئ ملفك المهني ليظهر في دليل المحامين بعد مراجعة الاعتماد، وابدأ باستقبال طلبات الاستشارة.</p>
+      <span class="kicker">نموذج أولي</span>
+      <h1 class="section-title">إنشاء ملف محامٍ تجريبي</h1>
+      <p class="section-sub">جرّب تعبئة ملف مهني توضيحي. لا يُنشر الملف ولا يستقبل طلبات فعلية في هذه النسخة.</p>
 
       <div class="form-note" style="margin-top:1.4rem" role="note">
-        ⚠️ نموذج تجريبي: يُحفظ طلبك في متصفحك فقط ولا يُرسل إلى أي خادم. التحقق الفعلي من الاعتماد المهني يتطلب النسخة المرتبطة بخادم آمن.
+        نموذج تجريبي: يُحفظ الملف في هذا المتصفح فقط، ولا يُرسل إلى خادم أو يُعدّ طلب تسجيل رسمي. لا تُدخل بيانات مهنية حقيقية أو حساسة.
       </div>
 
       <form id="lawyer-register-form" class="vs-card solution" style="margin-top:1.4rem" novalidate>
@@ -88,17 +89,17 @@
           </div>
           <label style="display:flex;gap:.6rem;align-items:flex-start;font-size:.8rem;color:var(--ink-soft)">
             <input type="checkbox" required style="margin-top:.25rem" />
-            <span>أتعهد بصحة بياناتي المهنية، وأوافق على مراجعة الاعتماد قبل الظهور في الدليل الموثّق.</span>
+            <span>أقر بأن البيانات المدخلة لأغراض التجربة فقط، وأعلم أنها لا تُرسل ولا تؤدي إلى اعتماد الملف أو نشره.</span>
           </label>
           <p id="register-status" class="form-status" hidden role="status" aria-live="polite"></p>
-          <button type="submit" class="btn btn-gold" style="width:100%">إرسال طلب التسجيل</button>
+          <button type="submit" class="btn btn-gold" style="width:100%">حفظ الملف التجريبي محلياً</button>
         </div>
       </form>
 
-      <!-- الطلبات المحفوظة محلياً -->
+      <!-- الملفات المحفوظة محلياً -->
       <section id="my-requests" class="dash-table-wrap" style="margin-top:1.6rem" hidden>
         <header>
-          <h3 style="font-size:.92rem">طلبات التسجيل المحفوظة في هذا المتصفح</h3>
+          <h3 style="font-size:.92rem">الملفات التجريبية المحفوظة في هذا المتصفح</h3>
         </header>
         <div class="dash-table-scroll">
           <table class="dash-table">
@@ -119,7 +120,17 @@
     // صفحة التسجيل كمحامٍ: تعبئة الولايات + حفظ الطلب محلياً
     const { ALGERIA_WILAYAS } = window.AVOCAT_DATA;
     const KEY = 'avocat-lawyer-registrations';
-    const get = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
+    const get = () => {
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEY));
+        return Array.isArray(saved) ? saved.filter(item => item && typeof item === 'object') : [];
+      } catch {
+        return [];
+      }
+    };
+    const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+    })[char]);
 
     document.getElementById('reg-wilaya').innerHTML =
       '<option value="">اختر الولاية</option>' +
@@ -131,10 +142,10 @@
       section.hidden = list.length === 0;
       document.getElementById('my-requests-tbody').innerHTML = list.map(r => `
         <tr>
-          <td><strong>${r.name}</strong></td>
-          <td>${r.wilaya}</td>
-          <td>${r.specialty}</td>
-          <td><span class="status-select" data-status="قيد المراجعة" style="display:inline-block">قيد المراجعة</span></td>
+          <td><strong>${escapeHTML(r.name)}</strong></td>
+          <td>${escapeHTML(r.wilaya)}</td>
+          <td>${escapeHTML(r.specialty)}</td>
+          <td><span class="status-select" data-status="محفوظ محلياً" style="display:inline-block">محفوظ محلياً</span></td>
         </tr>`).join('');
     }
 
@@ -154,10 +165,18 @@
         bio: document.getElementById('reg-bio').value.trim(),
         at: new Date().toISOString(),
       });
-      try { localStorage.setItem(KEY, JSON.stringify(list)); } catch { /* وضع خاص */ }
       const status = document.getElementById('register-status');
+      try {
+        localStorage.setItem(KEY, JSON.stringify(list));
+      } catch {
+        status.classList.add('error');
+        status.hidden = false;
+        status.textContent = 'تعذّر حفظ الملف في هذا المتصفح. تحقّق من مساحة التخزين المتاحة.';
+        return;
+      }
+      status.classList.remove('error');
       status.hidden = false;
-      status.textContent = '✅ سُجّل طلبك محلياً. في النسخة النهائية سيخضع ملفك لمراجعة الاعتماد قبل الظهور في الدليل.';
+      status.textContent = 'حُفظ الملف التجريبي في هذا المتصفح فقط؛ لم يُرسل طلب تسجيل أو تحقق.';
       form.reset();
       renderMyRequests();
       setTimeout(() => { status.hidden = true; }, 5000);

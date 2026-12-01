@@ -9,13 +9,21 @@ const { ALGERIA_WILAYAS, LAWYERS, CONTRACTS, ARTICLES } = window.AVOCAT_DATA;
 /* ---------- أدوات مساعدة ---------- */
 const $ = (sel, ctx = document) => ctx.querySelector(sel);
 const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
+const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+})[char]);
 const store = {
   get(key, fallback) {
     try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
     catch { return fallback; }
   },
   set(key, value) {
-    try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* وضع خاص */ }
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch {
+      return false;
+    }
   },
 };
 
@@ -32,23 +40,24 @@ const I18N = {
     'nav.contracts': 'Modèles',
     'nav.pricing': 'Offres',
     'nav.dashboard': 'Tableau de bord',
+    'nav.toggle': 'Ouvrir le menu',
     'header.cta': 'Consultation',
-    'hero.eyebrow': 'Plateforme juridique algérienne · 58 wilayas',
-    'hero.title': 'Votre avocat vérifié,<br /><em>à un clic</em>',
-    'hero.desc': 'Avocat DZ connecte citoyens et entreprises à des avocats vérifiés par wilaya et spécialité, avec des modèles juridiques et des outils numériques pour les cabinets.',
+    'hero.eyebrow': 'Données de démonstration · 58 wilayas',
+    'hero.title': 'Trouvez un avocat,<br /><em>selon votre besoin</em>',
+    'hero.desc': 'Avocat DZ présente un annuaire de démonstration classé par wilaya et spécialité, des modèles indicatifs et une interface de gestion pour cabinets.',
     'hero.cta1': 'Trouver un avocat ←',
     'hero.cta2': 'Pourquoi Avocat DZ ?',
     'problem.kicker': 'Pourquoi cette plateforme ?',
     'problem.title': 'Du chaos de la recherche… à la clarté du choix',
-    'problem.before': '❌ Avant Avocat DZ',
+    'problem.before': 'Avant Avocat DZ',
     'problem.b1': 'Des heures d’appels pour trouver un avocat spécialisé.',
     'problem.b2': 'Aucun moyen de vérifier l’accréditation ou la spécialité réelle.',
     'problem.b3': 'Des modèles juridiques non fiables qui circulent.',
     'problem.b4': 'Des cabinets qui gèrent dossiers et rendez-vous sur papier.',
-    'problem.after': '✅ Avec Avocat DZ',
-    'problem.a1': 'Un annuaire d’avocats vérifiés, par wilaya et spécialité.',
-    'problem.a2': 'Un badge « avocat vérifié » après contrôle de l’accréditation.',
-    'problem.a3': 'Un générateur de modèles imprimables en PDF.',
+    'problem.after': 'Avec Avocat DZ',
+    'problem.a1': 'Un annuaire de démonstration filtrable par wilaya et spécialité.',
+    'problem.a2': 'Une indication claire : aucun contrôle d’accréditation n’est effectué dans cette démo.',
+    'problem.a3': 'Des projets indicatifs à prévisualiser et imprimer en PDF.',
     'problem.a4': 'Un tableau de bord pour gérer demandes et dossiers.',
     'how.kicker': 'Fonctionnement',
     'how.title': 'Trois étapes vers votre avocat',
@@ -58,13 +67,13 @@ const I18N = {
     'how.s2d': 'Envoyez les détails de votre affaire via un formulaire simple — sans affichage de prix ni paiement.',
     'how.s3t': 'Suivez votre dossier',
     'how.s3d': 'L’avocat reçoit votre demande sur son tableau de bord et coordonne directement avec vous.',
-    'stats.wilayas': 'Wilayas couvertes',
-    'stats.lawyers': 'Avocats en vérification',
-    'stats.templates': 'Modèles prêts',
-    'stats.satisfaction': 'Satisfaction des testeurs',
-    'lawyers.kicker': 'Annuaire vérifié',
-    'lawyers.title': 'Annuaire des avocats agréés',
-    'lawyers.sub': 'Chaque profil « avocat vérifié » a fait l’objet d’un contrôle d’accréditation.',
+    'stats.wilayas': 'Wilayas dans le répertoire',
+    'stats.lawyers': 'Profils de démonstration',
+    'stats.templates': 'Projets indicatifs',
+    'stats.satisfaction': 'Contrôles auprès des barreaux',
+    'lawyers.kicker': 'Annuaire de démonstration',
+    'lawyers.title': 'Profils de démonstration',
+    'lawyers.sub': 'Les profils, grades, avis et distances sont des données de démonstration. Aucun contrôle auprès d’un barreau ni réservation réelle n’est effectué.',
     'filter.wilaya': 'Wilaya',
     'filter.specialty': 'Spécialité',
     'filter.allSpecs': 'Toutes les spécialités',
@@ -73,9 +82,9 @@ const I18N = {
     'filter.sort': 'Tri',
     'sort.rating': 'Mieux notés',
     'sort.experience': 'Plus expérimentés',
-    'sort.distance': 'Plus proches',
+    'sort.distance': 'Distance (démo)',
     'filter.favorites': 'Favoris',
-    'lawyers.join': '⚖️ Rejoindre comme avocat',
+    'lawyers.join': 'Rejoindre comme avocat',
     'footer.register': 'Inscription avocat',
     'contracts.kicker': 'Outils pratiques',
     'contracts.title': 'Des modèles remplis et imprimés en minutes',
@@ -85,15 +94,15 @@ const I18N = {
     'contract.subject': 'Objet du contrat',
     'contract.value': 'Valeur financière du contrat (DA)',
     'contract.duration': 'Durée légale',
-    'contract.print': '🖨️ Imprimer / PDF',
-    'contract.copy': '📋 Copier le texte',
-    'contract.disclaimer': '<strong>Avertissement :</strong> modèles indicatifs qui ne remplacent pas une consultation. Faites relire par un avocat vérifié avant toute signature.',
+    'contract.print': 'Imprimer / enregistrer en PDF',
+    'contract.copy': 'Copier le texte',
+    'contract.disclaimer': '<strong>Note professionnelle :</strong> ces projets sont indicatifs et non validés. Ils ne remplacent pas l’avis d’un avocat ; vérifiez leur conformité aux faits et au droit en vigueur avant toute signature.',
     'contract.ref': 'Document prêt à imprimer',
     'contract.sign1': 'Signature de la première partie (lu et approuvé)',
     'contract.sign2': 'Signature de la deuxième partie (lu et approuvé)',
     'pricing.kicker': 'Modèle économique',
     'pricing.title': 'Abonnements de la plateforme pour avocats',
-    'pricing.sub': 'L’abonnement donne des outils numériques et une visibilité vérifiée — ce ne sont ni des honoraires ni une tarification des services d’avocat.',
+    'pricing.sub': 'Les offres et tarifs affichés sont fictifs et présentés à titre de démonstration. Ils ne constituent ni une offre commerciale ni des honoraires d’avocat.',
     'pricing.month': 'DA / mois',
     'pricing.p1t': 'Découverte', 'pricing.p1f1': 'Profil dans l’annuaire', 'pricing.p1f2': 'Réception des demandes', 'pricing.p1f3': 'Badge après vérification',
     'pricing.p2t': 'Professionnel', 'pricing.popular': 'Le plus choisi', 'pricing.p2f1': 'Tout Découverte', 'pricing.p2f2': 'Tableau de bord analytique', 'pricing.p2f3': 'Priorité dans la recherche', 'pricing.p2f4': 'Publication d’articles',
@@ -114,36 +123,37 @@ const I18N = {
     'dash.kicker': 'Section secondaire · Avocats',
     'dash.title': 'Tableau de bord du cabinet',
     'dash.sub': 'Demandes reçues avec statuts modifiables et graphiques d’activité.',
-    'dash.c1': 'Demandes ce mois', 'dash.c1h': 'En temps réel',
+    'dash.c1': 'Total des demandes', 'dash.c1h': 'Enregistrées dans ce navigateur',
     'dash.c2': 'En attente', 'dash.c2h': 'Réponse attendue',
     'dash.c3': 'Acceptées', 'dash.c3h': 'Rendez-vous en cours',
     'dash.c4': 'Terminées', 'dash.c4h': 'Dossiers clos',
-    'dash.chart1': 'Répartition par statut', 'dash.chart2': 'Demandes hebdomadaires',
+    'dash.chart1': 'Répartition par statut', 'dash.chart2': 'Demandes par type de consultation',
     'dash.table': 'Demandes de consultation reçues',
-    'dash.note': 'Statuts sauvegardés localement',
+    'dash.note': 'Données locales · exemples de démonstration',
     'dash.th1': 'Client', 'dash.th2': 'Wilaya', 'dash.th3': 'Sujet', 'dash.th4': 'Type', 'dash.th5': 'Statut',
     'articles.kicker': 'Section secondaire · Savoir',
     'articles.title': 'Bibliothèque juridique',
-    'articles.sub': 'Articles et recherches de professeurs et d’avocats.',
+    'articles.sub': 'Contenus de démonstration, sans publication vérifiée ni valeur de référence juridique.',
     'articles.search': 'Rechercher', 'articles.searchPh': 'Titre, auteur, sujet…',
-    'footer.about': 'Plateforme algérienne reliant clients et avocats vérifiés, avec des outils numériques pour les cabinets. Version MVP de démonstration.',
+    'footer.about': 'Prototype algérien de démonstration pour explorer un annuaire, des modèles indicatifs et des outils de cabinet. Les profils et contenus ne sont pas vérifiés.',
     'footer.links': 'Liens', 'footer.legal': 'Légal', 'footer.privacy': 'Politique de confidentialité', 'footer.disclaimer': 'Avertissement',
     'footer.rights': 'Version MVP, tous droits réservés',
     'modal.title': 'Demande de consultation',
-    'modal.context': 'Votre demande arrivera sur le tableau de bord de l’avocat choisi.',
-    'modal.note': 'Formulaire de démonstration : la demande est enregistrée dans votre navigateur. Aucune donnée n’est envoyée à un serveur.',
+    'modal.context': 'La demande de démonstration restera dans ce navigateur.',
+    'modal.note': 'Formulaire de démonstration : la demande reste dans ce navigateur et n’est transmise à aucun avocat ni serveur. N’y saisissez pas de faits confidentiels ni de données réelles sensibles.',
     'modal.name': 'Nom complet *',
     'modal.type': 'Type de consultation *',
     'modal.type1': 'Appel vidéo', 'modal.type2': 'Consultation écrite', 'modal.type3': 'Rendez-vous au cabinet',
     'modal.topic': 'Sujet de l’affaire *',
     'modal.topicPh': 'Décrivez brièvement les faits…',
-    'modal.submit': 'Envoyer la demande',
-    'verified.title': 'Que signifie « avocat vérifié » ?',
-    'verified.body': 'L’équipe a contrôlé la carte professionnelle et le numéro d’accréditation auprès du barreau régional. Cette vérification est indicative et ne remplace pas votre propre contrôle avant tout engagement.',
+    'modal.submit': 'Enregistrer la demande',
+    'profile-demo.title': 'À quoi correspondent ces profils ?',
+    'profile-demo.body': 'Les profils, grades, avis et distances sont des données de démonstration. Cette version ne vérifie pas les inscriptions auprès des barreaux et ne permet pas de confirmer l’identité ou l’agrément d’un avocat. Vérifiez ces éléments directement auprès des organismes compétents.',
   },
 };
 
 let currentLang = store.get('avocat-lang', 'ar');
+if (currentLang !== 'ar' && currentLang !== 'fr') currentLang = 'ar';
 
 function applyLang(lang) {
   currentLang = lang;
@@ -152,6 +162,8 @@ function applyLang(lang) {
   document.documentElement.lang = isFr ? 'fr' : 'ar';
   document.documentElement.dir = isFr ? 'ltr' : 'rtl';
   $('#lang-toggle').textContent = isFr ? 'ع' : 'FR';
+  $('#nav-toggle').setAttribute('aria-label', isFr ? 'Ouvrir le menu' : 'فتح القائمة');
+  $('#primary-navigation').setAttribute('aria-label', isFr ? 'Navigation principale' : 'التنقل الرئيسي');
   $$('[data-i18n]').forEach(el => {
     const key = el.dataset.i18n;
     if (I18N.fr[key] && isFr) el.innerHTML = I18N.fr[key];
@@ -177,7 +189,7 @@ function initTheme() {
   const btn = $('#theme-toggle');
   const apply = dark => {
     document.documentElement.classList.toggle('dark', dark);
-    btn.textContent = dark ? '☀️' : '🌙';
+    btn.textContent = dark ? '☼' : '☾';
     btn.setAttribute('aria-pressed', String(dark));
     btn.title = dark ? 'الوضع النهاري' : 'الوضع الليلي';
   };
@@ -209,7 +221,7 @@ function initModals() {
       selectedLawyer = btn.dataset.lawyer || null;
       const ctx = $('#modal-lawyer-context');
       ctx.textContent = selectedLawyer
-        ? `المحامي المختار: ${selectedLawyer}`
+        ? `${currentLang === 'fr' ? 'Profil sélectionné (démo)' : 'الملف المحدد (تجريبي)'}: ${selectedLawyer}`
         : (currentLang === 'fr' ? I18N.fr['modal.context'] : ctx.dataset.i18nAr || ctx.textContent);
       openModal(btn.dataset.openModal);
     })
@@ -223,11 +235,31 @@ function initModals() {
   });
 }
 
+function initMobileNav() {
+  const toggle = $('#nav-toggle');
+  const nav = $('#primary-navigation');
+  const close = () => {
+    nav.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+  };
+
+  toggle.addEventListener('click', () => {
+    const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!isOpen));
+    nav.classList.toggle('is-open', !isOpen);
+  });
+  $$('a, [data-open-modal]', nav).forEach(link => link.addEventListener('click', close));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') close();
+  });
+}
+
 /* ==========================================================================
    4) دليل المحامين: بحث + فلترة + ترتيب + مفضلة + skeleton
    ========================================================================== */
 const FAV_KEY = 'avocat-favorites';
-let favorites = new Set(store.get(FAV_KEY, []));
+const savedFavorites = store.get(FAV_KEY, []);
+let favorites = new Set(Array.isArray(savedFavorites) ? savedFavorites : []);
 let showFavoritesOnly = false;
 let lawyersSkeletonTimer = null;
 
@@ -236,7 +268,9 @@ function initials(name) {
 }
 
 function renderLawyerSkeletons() {
-  $('#lawyers-grid').innerHTML = Array.from({ length: 6 }, () => `
+  const grid = $('#lawyers-grid');
+  grid.setAttribute('aria-busy', 'true');
+  grid.innerHTML = Array.from({ length: 6 }, () => `
     <div class="skeleton-card" aria-hidden="true">
       <div style="display:flex;gap:.8rem">
         <div class="sk" style="width:56px;height:56px"></div>
@@ -279,10 +313,11 @@ function renderLawyers(withSkeleton = true) {
   const fr = currentLang === 'fr';
   $('#results-counter').textContent = fr
     ? `${list.length} avocat(s) vérifié(s) trouvé(s)`
-    : `تم العثور على ${list.length} محامٍ موثّق`;
+    : `عدد ملفات المحامين التجريبية: ${list.length}`;
   $('#favorite-count').textContent = favorites.size;
 
   const grid = $('#lawyers-grid');
+  grid.setAttribute('aria-busy', 'false');
   if (!list.length) {
     grid.innerHTML = `<p class="empty-state">${fr ? 'Aucun résultat. Modifiez vos filtres.' : 'لا توجد نتائج مطابقة — جرّب تعديل البحث أو إلغاء تصفية المحفوظين.'}</p>`;
     return;
@@ -290,28 +325,31 @@ function renderLawyers(withSkeleton = true) {
 
   grid.innerHTML = list.map(l => {
     const isFav = favorites.has(l.name);
+    const name = escapeHTML(l.name);
     return `
     <article class="lawyer-card">
       <div class="lc-head">
-        <div class="lawyer-avatar" aria-hidden="true">${initials(l.name)}</div>
+        <div class="lawyer-avatar" aria-hidden="true">${escapeHTML(initials(l.name))}</div>
         <div style="min-width:0;flex:1">
-          <h3 class="lawyer-name">${l.name}
-            <button type="button" class="verified-badge" data-open-modal="verified-modal"
-              title="${fr ? 'Accréditation vérifiée par l’équipe' : 'تمت مراجعة الاعتماد المهني'}">✔ ${fr ? 'Vérifié' : 'موثّق'}</button>
+          <h3 class="lawyer-name">${name}
+            <button type="button" class="demo-badge" data-open-modal="sample-profile-modal"
+              title="${fr ? 'Données de démonstration, sans vérification' : 'بيانات توضيحية غير متحقق منها'}">${fr ? 'Démo' : 'تجريبي'}</button>
           </h3>
-          <p class="lawyer-grade">${l.grade}</p>
-          <p class="lawyer-loc">📍 ${l.wilaya} · ${l.city} · ${l.distanceKm} km</p>
+          <p class="lawyer-grade">${escapeHTML(l.grade)}</p>
+          <p class="lawyer-loc">${escapeHTML(l.wilaya)} · ${escapeHTML(l.city)} · ${escapeHTML(l.distanceKm)} km</p>
         </div>
       </div>
       <div class="lc-meta">
-        <span>⭐ <strong>${l.rating}</strong> (${l.reviews})</span>
-        <span>${fr ? 'Expérience' : 'الخبرة'}: <strong>${l.experience} ${fr ? 'ans' : 'سنة'}</strong></span>
+        <span>${fr ? 'Note' : 'التقييم'}: <strong>${escapeHTML(l.rating)}</strong> (${escapeHTML(l.reviews)})</span>
+        <span>${fr ? 'Expérience' : 'الخبرة'}: <strong>${escapeHTML(l.experience)} ${fr ? 'ans' : 'سنة'}</strong></span>
       </div>
-      <div class="lawyer-tags">${l.specialties.map(s => `<span>${s}</span>`).join('')}</div>
+      <div class="lawyer-tags">${l.specialties.map(s => `<span>${escapeHTML(s)}</span>`).join('')}</div>
       <div class="lc-foot">
-        <button type="button" class="btn btn-dark" data-open-modal="request-modal" data-lawyer="${l.name}">${fr ? 'Consultation' : 'اطلب استشارة'}</button>
-        <button type="button" class="save-btn" data-fav="${l.name}" aria-pressed="${isFav}"
-          aria-label="${fr ? 'Sauvegarder cet avocat' : 'حفظ المحامي في المفضلة'}">${isFav ? '♥' : '♡'}</button>
+        <button type="button" class="btn btn-dark" data-open-modal="request-modal" data-lawyer="${name}">${fr ? 'Consultation' : 'اطلب استشارة'}</button>
+        <button type="button" class="save-btn" data-fav="${name}" aria-pressed="${isFav}"
+          aria-label="${isFav
+            ? (fr ? 'Retirer cet avocat des favoris' : 'إزالة المحامي من المحفوظات')
+            : (fr ? 'Ajouter cet avocat aux favoris' : 'حفظ المحامي في المفضلة')}">${isFav ? (fr ? 'Enregistré' : 'محفوظ') : (fr ? 'Enregistrer' : 'حفظ')}</button>
       </div>
     </article>`;
   }).join('');
@@ -326,7 +364,9 @@ function renderLawyers(withSkeleton = true) {
   $$('[data-open-modal]', grid).forEach(btn => btn.addEventListener('click', () => {
     selectedLawyer = btn.dataset.lawyer || null;
     const ctx = $('#modal-lawyer-context');
-    if (selectedLawyer) ctx.textContent = `${currentLang === 'fr' ? 'Avocat choisi' : 'المحامي المختار'}: ${selectedLawyer}`;
+    if (selectedLawyer) {
+      ctx.textContent = `${currentLang === 'fr' ? 'Profil sélectionné (démo)' : 'الملف المحدد (تجريبي)'}: ${selectedLawyer}`;
+    }
     openModal(btn.dataset.openModal);
   }));
 }
@@ -385,9 +425,16 @@ function initContracts() {
   $('#copy-contract').addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText($('#contract-live-preview').textContent);
-      $('#copy-contract').textContent = '✅ تم النسخ';
-      setTimeout(() => { $('#copy-contract').textContent = currentLang === 'fr' ? I18N.fr['contract.copy'] : '📋 نسخ النص'; }, 1600);
-    } catch { /* المتصفح منع الحافظة */ }
+      $('#copy-contract').textContent = currentLang === 'fr' ? 'Copié' : 'تم النسخ';
+      setTimeout(() => {
+        $('#copy-contract').textContent = currentLang === 'fr' ? I18N.fr['contract.copy'] : 'نسخ النص';
+      }, 1600);
+    } catch {
+      $('#copy-contract').textContent = currentLang === 'fr' ? 'Copie impossible' : 'تعذّر النسخ';
+      setTimeout(() => {
+        $('#copy-contract').textContent = currentLang === 'fr' ? I18N.fr['contract.copy'] : 'نسخ النص';
+      }, 2400);
+    }
   });
 }
 
@@ -405,30 +452,42 @@ const seedRequests = [
 
 function getRequests() {
   const saved = store.get(REQ_KEY, null);
-  return Array.isArray(saved) && saved.length ? saved : seedRequests;
+  return Array.isArray(saved) && saved.length ? saved.filter(request => request && typeof request === 'object') : seedRequests;
 }
 
 function renderRequests() {
   const requests = getRequests();
   const fr = currentLang === 'fr';
   const tbody = $('#requests-tbody');
-  tbody.innerHTML = requests.map(r => `
+  tbody.innerHTML = requests.length ? requests.map(r => `
     <tr>
-      <td><strong>${r.client}</strong>${r.lawyer ? `<br><small style="color:var(--muted)">${r.lawyer}</small>` : ''}</td>
-      <td>${r.wilaya || '—'}</td>
-      <td>${r.topic}</td>
-      <td>${r.type}</td>
+      <td><strong>${escapeHTML(r.client)}</strong>${r.lawyer ? `<br><small style="color:var(--muted)">${escapeHTML(r.lawyer)}</small>` : ''}</td>
+      <td>${escapeHTML(r.wilaya || '—')}</td>
+      <td>${escapeHTML(r.topic)}</td>
+      <td>${escapeHTML(r.type)}</td>
       <td>
-        <select class="status-select" data-req="${r.id}" data-status="${r.status}" aria-label="${fr ? 'Changer le statut' : 'تغيير حالة الطلب'}">
-          ${STATUSES.map(s => `<option ${s === r.status ? 'selected' : ''}>${s}</option>`).join('')}
+        <select class="status-select" data-req="${escapeHTML(r.id)}" data-status="${escapeHTML(r.status)}" aria-label="${fr ? 'Changer le statut' : 'تغيير حالة الطلب'}">
+          ${STATUSES.map(s => `<option ${s === r.status ? 'selected' : ''}>${escapeHTML(s)}</option>`).join('')}
         </select>
       </td>
-    </tr>`).join('');
+    </tr>`).join('')
+    : `<tr><td colspan="5" class="empty-state">${fr ? 'Aucune demande enregistrée.' : 'لا توجد طلبات استشارة محفوظة بعد.'}</td></tr>`;
 
   // تحديث الحالة وحفظها
   $$('[data-req]', tbody).forEach(sel => sel.addEventListener('change', () => {
     const all = getRequests().map(r => r.id === sel.dataset.req ? { ...r, status: sel.value } : r);
-    store.set(REQ_KEY, all);
+    const status = $('#dash-status');
+    if (!store.set(REQ_KEY, all)) {
+      sel.value = sel.dataset.status;
+      status.classList.add('error');
+      status.hidden = false;
+      status.textContent = fr
+        ? 'Impossible d’enregistrer ce changement dans le navigateur.'
+        : 'تعذّر حفظ التغيير في هذا المتصفح.';
+      return;
+    }
+    status.hidden = true;
+    status.classList.remove('error');
     sel.dataset.status = sel.value;
     updateDashStats();
     updateCharts();
@@ -461,14 +520,22 @@ function initRequestForm() {
       type: $('#req-type').value,
       status: 'قيد المراجعة',
     });
-    store.set(REQ_KEY, all);
+    const status = $('#request-status');
+    if (!store.set(REQ_KEY, all)) {
+      status.classList.add('error');
+      status.hidden = false;
+      status.textContent = currentLang === 'fr'
+        ? 'Impossible d’enregistrer la demande dans ce navigateur. Vérifiez son espace de stockage.'
+        : 'تعذّر حفظ الطلب في هذا المتصفح. تحقّق من مساحة التخزين المتاحة.';
+      return;
+    }
+    status.classList.remove('error');
     renderRequests();
     updateCharts();
-    const status = $('#request-status');
     status.hidden = false;
     status.textContent = currentLang === 'fr'
-      ? '✅ Demande enregistrée et visible dans le tableau de bord.'
-      : '✅ سُجّل طلبك وظهر في لوحة المكتب أدناه.';
+      ? 'Demande enregistrée dans le tableau de bord local.'
+      : 'حُفظ الطلب في لوحة العرض المحلية.';
     setTimeout(() => { closeModal(form); form.reset(); status.hidden = true; }, 1400);
   });
 }
@@ -476,7 +543,7 @@ function initRequestForm() {
 /* ==========================================================================
    7) الرسوم البيانية (Chart.js) مع احتياط عند حجب CDN
    ========================================================================== */
-let chartStatus = null, chartWeek = null;
+let chartStatus = null, chartType = null;
 
 function updateCharts() {
   if (typeof Chart === 'undefined') return;
@@ -486,25 +553,37 @@ function updateCharts() {
   const statusLabels = fr ? ['En attente', 'Acceptées', 'Terminées', 'Rejetées'] : STATUSES;
 
   if (chartStatus) {
+    chartStatus.data.labels = statusLabels;
     chartStatus.data.datasets[0].data = counts;
     chartStatus.update();
   } else {
     chartStatus = new Chart($('#chart-status'), {
       type: 'doughnut',
-      data: { labels: statusLabels, datasets: [{ data: counts, backgroundColor: ['#c9a24b', '#2f7d5b', '#4b5568', '#b04a3a'], borderWidth: 0 }] },
+      data: { labels: statusLabels, datasets: [{ data: counts, backgroundColor: ['#c7a55c', '#226b4f', '#667085', '#a43e32'], borderWidth: 0 }] },
       options: { plugins: { legend: { position: 'bottom', labels: { font: { family: 'IBM Plex Sans Arabic' } } } }, cutout: '62%' },
     });
   }
 
-  if (!chartWeek) {
-    chartWeek = new Chart($('#chart-week'), {
+  const types = [...new Set(requests.map(request => request.type))];
+  const typeLabels = fr ? types.map(type => ({
+    'مكالمة مرئية': 'Appel vidéo',
+    'استشارة مكتوبة': 'Consultation écrite',
+    'موعد حضوري': 'Rendez-vous au cabinet',
+  }[type] || type)) : types;
+  const typeCounts = types.map(type => requests.filter(request => request.type === type).length);
+  if (!chartType) {
+    chartType = new Chart($('#chart-week'), {
       type: 'bar',
       data: {
-        labels: fr ? ['S1', 'S2', 'S3', 'S4'] : ['أسبوع 1', 'أسبوع 2', 'أسبوع 3', 'أسبوع 4'],
-        datasets: [{ data: [2, 4, 3, Math.max(requests.length, 1)], backgroundColor: '#c9a24b', borderRadius: 4 }],
+        labels: typeLabels,
+        datasets: [{ data: typeCounts, backgroundColor: '#c7a55c', borderRadius: 4 }],
       },
       options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } },
     });
+  } else {
+    chartType.data.labels = typeLabels;
+    chartType.data.datasets[0].data = typeCounts;
+    chartType.update();
   }
 }
 
@@ -517,14 +596,22 @@ function renderChartFallback() {
     <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem;font-size:.78rem">
       <span style="min-width:80px">${s}</span>
       <span style="flex:1;background:var(--beige-soft);border-radius:99px;height:14px;overflow:hidden">
-        <span style="display:block;height:100%;width:${(counts[i] / max) * 100}%;background:${['#c9a24b', '#2f7d5b', '#4b5568', '#b04a3a'][i]}"></span>
+        <span style="display:block;height:100%;width:${(counts[i] / max) * 100}%;background:${['#c7a55c', '#226b4f', '#667085', '#a43e32'][i]}"></span>
       </span>
       <strong>${counts[i]}</strong>
     </div>`).join('');
   const box1 = $('#chart-status')?.closest('.chart-box');
   if (box1) box1.insertAdjacentHTML('beforeend', bars);
   const box2 = $('#chart-week')?.closest('.chart-box');
-  if (box2) box2.insertAdjacentHTML('beforeend', '<p style="font-size:.78rem;color:var(--muted)">تتطلب الرسوم التفاعلية تحميل Chart.js.</p>');
+  if (box2) {
+    const typeCounts = [...new Set(requests.map(request => request.type))]
+      .map(type => ({ type, count: requests.filter(request => request.type === type).length }));
+    const typeBars = typeCounts.map(({ type, count }) => `
+      <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem;font-size:.78rem">
+        <span>${escapeHTML(type)}</span><strong>${count}</strong>
+      </div>`).join('');
+    box2.insertAdjacentHTML('beforeend', typeBars || '<p style="font-size:.78rem;color:var(--muted)">لا توجد بيانات كافية للعرض.</p>');
+  }
 }
 
 /* ==========================================================================
@@ -543,14 +630,14 @@ function renderArticles() {
     <article class="article-card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:.6rem">
         <span class="article-badge ${a.role === 'أستاذ تعليم عالي' ? 'academic' : 'lawyer'}">
-          ${a.role === 'أستاذ تعليم عالي' ? '🎓 ' + (fr ? 'Professeur' : 'أستاذ جامعي') : '⚖️ ' + (fr ? 'Avocat' : 'محامي معتمد')}
+          ${a.role === 'أستاذ تعليم عالي' ? (fr ? 'Professeur' : 'أستاذ جامعي') : (fr ? 'Avocat' : 'محامٍ')}
         </span>
-        <small style="color:var(--muted)">${a.readTime}</small>
+        <small style="color:var(--muted)">${escapeHTML(a.readTime)}</small>
       </div>
-      <h3>${a.title}</h3>
-      <p class="excerpt">${a.excerpt}</p>
+      <h3>${escapeHTML(a.title)}</h3>
+      <p class="excerpt">${escapeHTML(a.excerpt)}</p>
       <footer>
-        <div><p class="author">${a.author}</p><p class="inst">${a.inst}</p></div>
+        <div><p class="author">${escapeHTML(a.author)}</p><p class="inst">${escapeHTML(a.inst)}</p></div>
       </footer>
     </article>`).join('');
 }
@@ -559,6 +646,8 @@ function renderArticles() {
    9) الأرقام المتحركة + حركات الظهور
    ========================================================================== */
 function initObservers() {
+  if (!('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('reveal-ready');
   const counters = $$('[data-counter]');
   const counterIO = new IntersectionObserver(entries => entries.forEach(entry => {
     if (!entry.isIntersecting) return;
@@ -592,6 +681,7 @@ document.addEventListener('DOMContentLoaded', () => {
   snapshotArabic();
   initTheme();
   initModals();
+  initMobileNav();
   initDirectory();
   initContracts();
   initRequestForm();
@@ -606,6 +696,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderLawyers(false);
     renderArticles();
     renderRequests();
+    updateCharts();
   });
   if (currentLang === 'fr') applyLang('fr');
 

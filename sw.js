@@ -1,5 +1,5 @@
 /* Avocat DZ — عامل خدمة بسيط: تخزين مؤقت للأصول الثابتة (Cache-first) */
-const CACHE = 'avocat-dz-v3';
+const CACHE = 'avocat-dz-v4';
 const ASSETS = [
   './',
   './index.html',
